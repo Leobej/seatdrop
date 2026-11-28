@@ -1,0 +1,19 @@
+# Gradle
+.gradle/
+build/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+out/
+
+# Kotlin (from v6)
+.kotlin/
+
+# Operating systems
+.DS_Store
+Thumbs.db
+
+# Local settings and secrets
+local.properties
+.env
