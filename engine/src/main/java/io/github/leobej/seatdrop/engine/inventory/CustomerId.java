@@ -3,7 +3,7 @@ package io.github.leobej.seatdrop.engine.inventory;
 import java.util.Objects;
 import java.util.UUID;
 
-public class CustomerId {
+public final class CustomerId {
 
     private final UUID uuid;
     public CustomerId(UUID uuid) {

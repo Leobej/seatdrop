@@ -4,14 +4,15 @@ import io.github.leobej.seatdrop.engine.inventory.CustomerId;
 import io.github.leobej.seatdrop.engine.inventory.HoldId;
 
 import java.time.Instant;
+import java.util.Objects;
 
 public final class Sold implements SeatState {
     private final HoldId holdId;
     private final CustomerId customer;
 
-    public Sold(HoldId holdId, CustomerId customer, Instant expiresAt) {
-        this.holdId = holdId;
-        this.customer = customer;
+    public Sold(HoldId holdId, CustomerId customer) {
+        this.holdId = Objects.requireNonNull(holdId);
+        this.customer = Objects.requireNonNull(customer);
     }
 
     public HoldId getHoldId() { return holdId; }

@@ -5,7 +5,7 @@ import java.util.Objects;
 /**
  * Identifies one seat in a venue, for example section A, row 12, seat 7.
  *
- * <p>Also an example of this project's conventions: an immutable record that validates its
+ * <p>Also an example of this project's conventions: an immutable class that validates its
  * own state, so an invalid {@code SeatId} can never exist.
  */
 public final class SeatId {

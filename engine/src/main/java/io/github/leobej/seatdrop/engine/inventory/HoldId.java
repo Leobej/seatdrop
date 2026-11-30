@@ -7,18 +7,18 @@ public final class HoldId {
     private final UUID uuid;
 
     public HoldId(UUID value) {
-        this.uuid = Objects.requireNonNull(value, "value");
+        this.uuid = Objects.requireNonNull(value, "uuid");
     }
 
-    public static HoldId of(UUID value) {
-        return new HoldId(value);
+    public static HoldId of(UUID uuid) {
+        return new HoldId(uuid);
     }
 
     public static HoldId newId() {
         return new HoldId(UUID.randomUUID());
     }
 
-    public UUID value() {
+    public UUID getUuid() {
         return uuid;
     }
 

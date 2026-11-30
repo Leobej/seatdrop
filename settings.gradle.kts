@@ -6,9 +6,9 @@ plugins {
 rootProject.name = "seatdrop"
 
 dependencyResolutionManagement {
-    // Every module gets its libraries from the same place, declared once here
     repositoriesMode = RepositoriesMode.FAIL_ON_PROJECT_REPOS
     repositories {
+        maven("https://maven-central.storage-download.googleapis.com/maven2/")
         mavenCentral()
     }
 }
