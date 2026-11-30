@@ -5,3 +5,4 @@
  * {@code BigDecimal}, never {@code double}.
  */
 package io.github.leobej.seatdrop.engine.event;
+

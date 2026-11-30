@@ -8,17 +8,22 @@ import java.util.Objects;
  * <p>Also an example of this project's conventions: an immutable record that validates its
  * own state, so an invalid {@code SeatId} can never exist.
  */
-public record SeatId(String section, String row, int number) {
+public final class SeatId {
+    private final String section;
+    private final String row;
+    private final int number;
 
-    public SeatId {
+    public SeatId(String section, String row, int number) {
         requireText(section, "section");
         requireText(row, "row");
         if (number < 1) {
             throw new IllegalArgumentException("seat number must be at least 1, was " + number);
         }
+        this.section = section;
+        this.row = row;
+        this.number = number;
     }
 
-    /** A human-readable label, as printed on a ticket. */
     public String label() {
         return "Section %s, row %s, seat %d".formatted(section, row, number);
     }
@@ -28,5 +33,23 @@ public record SeatId(String section, String row, int number) {
         if (value.isBlank()) {
             throw new IllegalArgumentException(name + " must not be blank");
         }
+    }
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;                      // same object: no need to compare fields
+        return o instanceof SeatId other
+            && Objects.equals(number, other.number)                // int: compare with ==
+            && section.equals(other.section)         // objects: compare with equals
+            && row.equals(other.row);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(section, row, number);       // the same fields as equals
+    }
+
+    @Override
+    public String toString() {
+        return "SeatId[section=%s, row=%s, number=%d]".formatted(section, row, number);
     }
 }
