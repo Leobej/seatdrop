@@ -2,6 +2,7 @@ package io.github.leobej.seatdrop.engine.venue;
 
 import java.util.Collections;
 import java.util.LinkedHashSet;
+import java.util.Objects;
 import java.util.Set;
 
 public final class Venue {
@@ -11,8 +12,8 @@ public final class Venue {
     private final Set<SeatId> seats = new LinkedHashSet<>();
 
     public Venue(String venueId, String name) {
-        this.venueId = venueId;
-        this.name = name;
+        this.venueId = Objects.requireNonNull(venueId, "venueId");
+        this.name = Objects.requireNonNull(name, "name");
     }
 
     public void addSeat(SeatId seatId) {

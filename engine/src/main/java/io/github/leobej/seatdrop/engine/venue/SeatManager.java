@@ -1,4 +1,4 @@
-package io.github.leobej.seatdrop.engine;
+package io.github.leobej.seatdrop.engine.venue;
 
 import io.github.leobej.seatdrop.engine.inventory.CustomerId;
 

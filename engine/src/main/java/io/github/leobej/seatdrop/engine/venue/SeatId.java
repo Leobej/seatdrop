@@ -36,10 +36,10 @@ public final class SeatId {
     }
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;                      // same object: no need to compare fields
+        if (this == o) return true;                         // same object: no need to compare fields
         return o instanceof SeatId other
-            && Objects.equals(number, other.number)                // int: compare with ==
-            && section.equals(other.section)         // objects: compare with equals
+            && number== other.number                        // int: compare with ==
+            && section.equals(other.section)                // objects: compare with equals
             && row.equals(other.row);
     }
 

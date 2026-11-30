@@ -1,12 +1,13 @@
 package io.github.leobej.seatdrop.engine.inventory;
 
+import java.util.Objects;
 import java.util.UUID;
 
 public class CustomerId {
 
     private final UUID uuid;
     public CustomerId(UUID uuid) {
-        this.uuid = uuid;
+        this.uuid = Objects.requireNonNull(uuid, "uuid");
     }
 
     public UUID getUUID() {

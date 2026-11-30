@@ -5,7 +5,7 @@ import io.github.leobej.seatdrop.engine.inventory.HoldId;
 
 import java.time.Instant;
 
-public final class Sold implements State {
+public final class Sold implements SeatState {
     private final HoldId holdId;
     private final CustomerId customer;
 

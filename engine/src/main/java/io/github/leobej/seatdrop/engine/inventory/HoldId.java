@@ -4,10 +4,10 @@ import java.util.Objects;
 import java.util.UUID;
 
 public final class HoldId {
-    private final UUID value;
+    private final UUID uuid;
 
     public HoldId(UUID value) {
-        this.value = Objects.requireNonNull(value, "value");
+        this.uuid = Objects.requireNonNull(value, "value");
     }
 
     public static HoldId of(UUID value) {
@@ -19,16 +19,16 @@ public final class HoldId {
     }
 
     public UUID value() {
-        return value;
+        return uuid;
     }
 
     @Override
     public boolean equals(Object o) {
-        return o instanceof HoldId other && value.equals(other.value);
+        return o instanceof HoldId other && uuid.equals(other.uuid);
     }
 
     @Override
     public int hashCode() {
-        return value.hashCode();
+        return uuid.hashCode();
     }
 }
