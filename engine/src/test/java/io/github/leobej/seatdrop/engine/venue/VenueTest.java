@@ -13,14 +13,14 @@ public class VenueTest {
         venue.addSeat(seatId);
         assertThat(venue.getSeats()).containsExactly(seatId);
     }
-
+    @Test
     void rejectsADuplicateSeat() {
 
         Venue venue = new Venue("VenueId","name");
         SeatId seatId = new SeatId("section","12",23);
         venue.addSeat(seatId);
-
-        assertThat(venue.getSeats()).containsExactly(seatId);
-        assertThatThrownBy(() -> venue.addSeat(new SeatId("section","12",23)));
+        assertThatThrownBy(() -> venue.addSeat(new SeatId("A", "12", 7)))
+            .isInstanceOf(IllegalArgumentException.class)
+            .hasMessageContaining("already exists");
     }
 }
