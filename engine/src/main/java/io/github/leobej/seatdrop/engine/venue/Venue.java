@@ -1,9 +1,6 @@
 package io.github.leobej.seatdrop.engine.venue;
 
-import java.util.Collections;
-import java.util.LinkedHashSet;
-import java.util.Objects;
-import java.util.Set;
+import java.util.*;
 
 public final class Venue {
     private final String venueId;
@@ -22,7 +19,34 @@ public final class Venue {
         }
     }
 
+    public void addRow(String section, String row, int seatCount) {
+        if (seatCount < 1) {
+            throw new IllegalArgumentException("seat count must be at least 1, was " + seatCount);
+        }
+        List<SeatId> newSeats = new ArrayList<>();
+        for (int number = 1; number <= seatCount; number++) {
+            SeatId seatId = new SeatId(section, row, number);
+            if (seats.contains(seatId)) {
+                throw new IllegalArgumentException("Seat already exists: " + seatId.label());
+            }
+            newSeats.add(seatId);
+        }
+        seats.addAll(newSeats);
+    }
+
     public Set<SeatId> getSeats() {
         return Collections.unmodifiableSet(seats);
+    }
+
+    public String getVenueId() {
+        return venueId;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public int getCapacity() {
+        return seats.size();
     }
 }

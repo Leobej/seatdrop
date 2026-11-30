@@ -35,4 +35,35 @@ class SeatIdTest {
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("section");
     }
+
+    @Test
+    void aSeatIsNextToTheFollowingSeat() {
+        assertThat(new SeatId("A", "1", 7).isNextTo(new SeatId("A", "1", 8))).isTrue();
+    }
+
+    @Test
+    void aSeatIsNextToThePreviousSeat() {
+        assertThat(new SeatId("A", "1", 8).isNextTo(new SeatId("A", "1", 7))).isTrue();
+    }
+
+    @Test
+    void seatsTwoApartAreNotNextToEachOther() {
+        assertThat(new SeatId("A", "1", 7).isNextTo(new SeatId("A", "1", 9))).isFalse();
+    }
+
+    @Test
+    void theSameNumberInAnotherRowIsNotNextTo() {
+        assertThat(new SeatId("A", "1", 7).isNextTo(new SeatId("A", "2", 8))).isFalse();
+    }
+
+    @Test
+    void seatsInDifferentSectionsAreNotNextToEachOther() {
+        assertThat(new SeatId("Orchestra-Left", "1", 6).isNextTo(new SeatId("Orchestra-Center", "1", 7))).isFalse();
+    }
+
+    @Test
+    void aSeatIsNotNextToItself() {
+        var seat = new SeatId("A", "1", 7);
+        assertThat(seat.isNextTo(seat)).isFalse();
+    }
 }

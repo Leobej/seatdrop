@@ -43,6 +43,21 @@ public final class SeatId {
             && row.equals(other.row);
     }
 
+    public String getSection() {
+        return section;
+    }
+
+    public String getRow() {
+        return row;
+    }
+
+    public int getNumber() {
+        return number;
+    }
+
+    public boolean isNextTo(SeatId other){
+        return other.section.equals(this.section) && other.row.equals(this.row) && (other.number - 1 == this.number|| other.number + 1  == this.number);
+    }
     @Override
     public int hashCode() {
         return Objects.hash(section, row, number);       // the same fields as equals
