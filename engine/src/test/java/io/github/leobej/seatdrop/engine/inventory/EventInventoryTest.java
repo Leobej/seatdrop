@@ -5,6 +5,7 @@ import io.github.leobej.seatdrop.engine.venue.SeatId;
 import io.github.leobej.seatdrop.engine.venue.Venue;
 import org.junit.jupiter.api.Test;
 
+import java.math.BigDecimal;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
@@ -20,6 +21,7 @@ class EventInventoryTest {
     @Test
     void aHoldIsAllOrNothing() {
         Venue venue = new Venue("venueID", "name");
+        venue.addSection("A", 1, new BigDecimal("200"));
         venue.addRow("A", "1", 3);
         Clock clock = Clock.fixed(Instant.parse("2026-12-01T10:00:00Z"), ZoneOffset.UTC);
         Duration duration = Duration.of(10, ChronoUnit.MINUTES);

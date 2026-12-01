@@ -9,6 +9,7 @@ import io.github.leobej.seatdrop.engine.inventory.states.Held;
 import io.github.leobej.seatdrop.engine.inventory.states.Sold;
 import io.github.leobej.seatdrop.engine.venue.SeatId;
 import io.github.leobej.seatdrop.engine.venue.Venue;
+import java.math.BigDecimal;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.Set;
@@ -34,6 +35,7 @@ class ReleaseAndConfirmTest {
     @BeforeEach
     void setUp() {
         Venue venue = new Venue("v1", "Small Hall");
+        venue.addSection("A", 1, new BigDecimal("200"));
         venue.addRow("A", "1", 5);
         clock = new MutableClock(Instant.parse("2026-12-01T10:00:00Z"));
         inventory = new EventInventory(venue, clock, MAX_SEATS_PER_CUSTOMER, HOLD_DURATION);
@@ -76,10 +78,10 @@ class ReleaseAndConfirmTest {
         @Test
         void doesNotFreeASeatSomeoneElseHeldAfterTheHoldExpired() {
             Hold anasHold = inventory.hold(ana, Set.of(a1));
-            clock.advance(Duration.ofMinutes(11));           // Ana's hold has expired
+            clock.advance(Duration.ofMinutes(11));
             Hold mihaisHold = inventory.hold(mihai, Set.of(a1));
 
-            inventory.release(anasHold.getId());             // Ana clicks "cancel" too late
+            inventory.release(anasHold.getId());
 
             assertThat(inventory.stateOf(a1)).isInstanceOfSatisfying(Held.class,
                     held -> assertThat(held.getHoldId()).isEqualTo(mihaisHold.getId()));
@@ -192,7 +194,7 @@ class ReleaseAndConfirmTest {
 
             SeatId a4 = new SeatId("A", "1", 4);
             SeatId a5 = new SeatId("A", "1", 5);
-            assertThatThrownBy(() -> inventory.hold(ana, Set.of(a4, a5)))   // 3 bought + 2 = 5 > 4
+            assertThatThrownBy(() -> inventory.hold(ana, Set.of(a4, a5)))
                     .isInstanceOf(IllegalStateException.class)
                     .hasMessageContaining("limit");
         }

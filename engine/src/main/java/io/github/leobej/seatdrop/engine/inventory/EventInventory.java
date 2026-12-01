@@ -28,7 +28,14 @@ public class EventInventory {
     }
 
     public SeatState stateOf(SeatId seat) {
-        return seats.get(seat);
+        SeatState state = seats.get(seat);
+        if (state == null) {
+            throw new IllegalArgumentException("Unknown seat: " + seat.label());
+        }
+        if (state instanceof Held h && !clock.instant().isBefore(h.getExpiresAt())) {
+            return new Available();
+        }
+        return state;
     }
 
     public Hold hold(CustomerId customer, Set<SeatId> requestedSeats) {
