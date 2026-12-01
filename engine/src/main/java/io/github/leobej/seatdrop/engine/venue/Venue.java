@@ -8,6 +8,10 @@ public final class Venue {
 
     private final Set<SeatId> seats = new LinkedHashSet<>();
 
+    public static class Builder{
+        private String venueId;
+    }
+
     public Venue(String venueId, String name) {
         this.venueId = Objects.requireNonNull(venueId, "venueId");
         this.name = Objects.requireNonNull(name, "name");
